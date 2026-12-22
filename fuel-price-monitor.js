@@ -3,7 +3,9 @@
  *
  * Fetches the current fuel prices for two gas stations in Hoyerswerda
  * (benzinpreis-aktuell.de) every 5 minutes and appends a timestamped
- * entry to prices.json.
+ * entry to prices.json — but only if at least one price changed
+ * compared to the last stored entry (entries with fetch errors are
+ * always stored).
  *
  * Usage:
  *   node fuel-price-monitor.js            # run forever, check every 5 min
@@ -76,6 +78,28 @@ function loadHistory() {
   }
 }
 
+/** Map of "stationName|fuel" -> price for one entry. */
+function priceMap(entry) {
+  const map = new Map();
+  for (const station of entry.stations || []) {
+    for (const fuel of ["super", "e10", "diesel"]) {
+      const p = station[fuel];
+      if (p && typeof p.price === "number") {
+        map.set(`${station.name}|${fuel}`, p.price);
+      }
+    }
+  }
+  return map;
+}
+
+/** True if any price in curr differs from prev (or a station appeared). */
+function pricesChanged(prevMap, currMap) {
+  for (const [key, price] of currMap) {
+    if (!prevMap.has(key) || prevMap.get(key) !== price) return true;
+  }
+  return false;
+}
+
 async function checkOnce() {
   const entry = {
     timestamp: new Date().toISOString(),
@@ -92,10 +116,18 @@ async function checkOnce() {
   }
 
   const history = loadHistory();
-  history.push(entry);
-  fs.writeFileSync(OUTPUT_FILE, JSON.stringify(history, null, 2), "utf8");
+  const last = history[history.length - 1];
+  const changed =
+    entry.errors.length > 0 ||
+    !last ||
+    pricesChanged(priceMap(last), priceMap(entry));
 
-  console.log(`[${entry.timestamp}]`);
+  if (changed) {
+    history.push(entry);
+    fs.writeFileSync(OUTPUT_FILE, JSON.stringify(history, null, 2), "utf8");
+  }
+
+  console.log(`[${entry.timestamp}]${changed ? "" : " (unchanged, not stored)"}`);
   for (const s of entry.stations) {
     const fmt = (p) => (p ? `${p.price.toFixed(3)} €/L (${p.since})` : "n/a");
     console.log(`  ${s.name}`);
