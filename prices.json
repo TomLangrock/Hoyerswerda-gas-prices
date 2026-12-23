@@ -2140,5 +2140,49 @@
       }
     ],
     "errors": []
+  },
+  {
+    "timestamp": "2026-12-23T11:03:25.415Z",
+    "stations": [
+      {
+        "name": "Globus SB Warenhaus Hoyerswerda",
+        "url": "https://www.benzinpreis-aktuell.de/preise-tc70ed-hoyerswerda-globus-sb-warenhaus",
+        "super": {
+          "price": 2.058,
+          "label": "Super Benzin",
+          "since": "Vor 1 Minuten - 12:02 Uhr"
+        },
+        "e10": {
+          "price": 1.998,
+          "label": "Super E10",
+          "since": "Vor 1 Minuten - 12:02 Uhr"
+        },
+        "diesel": {
+          "price": 2.238,
+          "label": "Diesel",
+          "since": "Vor 1 Minuten - 12:02 Uhr"
+        }
+      },
+      {
+        "name": "STAR Hoyerswerda",
+        "url": "https://www.benzinpreis-aktuell.de/preise-tbd759-hoyerswerda-star",
+        "super": {
+          "price": 1.839,
+          "label": "Super Benzin",
+          "since": "Seit 22.12.2026, 16:53 Uhr"
+        },
+        "e10": {
+          "price": 1.779,
+          "label": "Super E10",
+          "since": "Seit 22.12.2026, 16:53 Uhr"
+        },
+        "diesel": {
+          "price": 2.019,
+          "label": "Diesel",
+          "since": "Seit 22.12.2026, 15:02 Uhr"
+        }
+      }
+    ],
+    "errors": []
   }
 ]
