@@ -1,0 +1,9 @@
+{
+  "name": "hoyerswerda-gas-prices",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Fuel price history and static SVG chart generation for Hoyerswerda",
+  "scripts": {
+    "charts": "node make-charts.js"
+  }
+}
