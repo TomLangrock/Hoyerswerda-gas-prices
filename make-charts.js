@@ -1,6 +1,6 @@
 /**
- * Generates static SVG line charts for prices.json and
- * prices-compressed.json into charts.html (self-contained, no scripts).
+ * Generates static SVG line charts for prices.json into charts.html
+ * (self-contained, no scripts).
  *
  * Usage: node make-charts.js
  */
@@ -172,8 +172,7 @@ function section(file, title, variant, domain) {
 const dir = __dirname;
 const files = [
   [path.join(dir, "prices.json"), "prices.json (full history)"],
-  [path.join(dir, "prices-compressed.json"), "prices-compressed.json (price changes only)"],
-].filter(([f]) => fs.existsSync(f));
+];
 
 const sep = '<hr style="border:none;border-top:1px solid var(--vscode-widget-border,#888);margin:24px 0"/>';
 
