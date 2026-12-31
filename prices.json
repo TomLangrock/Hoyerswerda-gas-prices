@@ -10694,5 +10694,23 @@
       }
     ],
     "errors": []
+  },
+  {
+    "timestamp": "2026-12-31T23:56:23.142Z",
+    "stations": [
+      {
+        "name": "Globus SB Warenhaus Hoyerswerda",
+        "url": "https://www.benzinpreis-aktuell.de/preise-tc70ed-hoyerswerda-globus-sb-warenhaus",
+        "super": null,
+        "e10": null,
+        "diesel": null
+      }
+    ],
+    "errors": [
+      {
+        "name": "STAR Hoyerswerda",
+        "error": "fetch failed"
+      }
+    ]
   }
 ]
